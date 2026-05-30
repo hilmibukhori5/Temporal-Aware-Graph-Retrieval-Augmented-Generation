@@ -1,0 +1,15 @@
+pandas
+numpy
+networkx
+matplotlib
+scikit-learn
+sentence-transformers
+transformers
+torch
+faiss-cpu
+yfinance
+feedparser
+gnews
+openai
+nltk
+Sastrawi

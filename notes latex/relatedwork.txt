@@ -1,0 +1,85 @@
+\section{Related Work}
+
+\subsection{Financial Market Forecasting}
+
+Financial market forecasting has attracted substantial attention due to its economic importance and highly dynamic characteristics \citep{yu2023temporal, arsenault2024xai}. Traditional statistical approaches such as ARIMA and GARCH assume relatively stable temporal dependencies but often struggle to capture nonlinear financial behavior in real-world markets \citep{tsay2005analysis}. More recently, machine learning and deep learning approaches, including Random Forest, XGBoost, LSTM, and Transformer architectures, have demonstrated improved capability in modeling nonlinear financial dynamics and sequential dependencies \citep{chen2015xgboost, fischer2018deep, devlin2019bert}.
+
+Given a financial feature vector $\mathbf{x}_i \in \mathbb{R}^{d}$, forecasting models generally estimate:
+
+\begin{equation}
+P(y_i \mid \mathbf{x}_i)
+\end{equation}
+
+where $y_i \in \{0,1\}$ denotes stock movement direction.
+
+Despite strong predictive capability, many existing forecasting systems still exhibit limited semantic reasoning, weak explainability, and insufficient integration of macroeconomic event information \citep{arsenault2024xai}.
+
+% ============================================
+
+\subsection{Financial Sentiment Analysis}
+
+Financial sentiment analysis aims to extract investor sentiment and market polarity from financial textual data \citep{araci2019finbert}. Transformer-based architectures such as FinBERT significantly improve contextual financial understanding using self-attention mechanisms:
+
+\begin{equation}
+\mathrm{Attention}(Q,K,V)
+=
+\mathrm{softmax}
+\left(
+\frac{QK^T}{\sqrt{d_k}}
+\right)V
+\end{equation}
+
+Recent studies further demonstrate that Large Language Models (LLMs) can improve financial reasoning and contextual interpretation \citep{yang2025kgllm, yu2023temporal}. However, most existing sentiment analysis systems still underutilize temporal event relevance, macroeconomic dependencies, and graph-enhanced financial reasoning.
+
+% ============================================
+
+\subsection{Graph Neural Networks in Finance}
+
+Graph Neural Networks (GNNs) have shown strong capability in modeling structural relationships among financial entities such as companies, sectors, commodities, and macroeconomic indicators \citep{hamilton2017inductive, velivckovic2018graph}. Financial markets can naturally be represented as graphs:
+
+\begin{equation}
+G=(V,E)
+\end{equation}
+
+where $V$ denotes financial entities and $E$ denotes relational connections.
+
+GraphSAGE and Graph Attention Networks (GAT) improve representation learning through neighborhood aggregation and attention-based message propagation \citep{hamilton2017inductive, velivckovic2018graph}. Nevertheless, many graph-based financial forecasting systems still rely on relatively static graph structures and exhibit limited temporal reasoning capability \citep{feng2019temporal}. In addition, many existing GNN-based approaches lack explainable financial reasoning mechanisms.
+
+% ============================================
+
+\subsection{Retrieval-Augmented Generation}
+
+Retrieval-Augmented Generation (RAG) combines external knowledge retrieval with Large Language Model reasoning to improve contextual inference capability \citep{gao2023rag, zhao2024rag}. Given a query $q$, the retrieval stage identifies relevant contextual information:
+
+\begin{equation}
+D^{*}
+=
+\arg\max_D
+\mathrm{sim}(q,D)
+\end{equation}
+
+Recent GraphRAG approaches further integrate graph-structured contextual retrieval to improve reasoning consistency and knowledge connectivity \citep{yao2024graphrag}. However, existing RAG systems rarely incorporate temporal event relevance, macroeconomic weighting, and financial causal reasoning into retrieval pipelines.
+
+% ============================================
+
+\subsection{Temporal Reasoning Systems}
+
+Temporal reasoning is critically important in financial forecasting because recent financial events generally exhibit stronger market influence than older events \citep{yu2023temporal}. Many temporal reasoning systems adopt exponential time-decay weighting:
+
+\begin{equation}
+w_t
+=
+e^{-\lambda \Delta t}
+\end{equation}
+
+where $\Delta t$ denotes event age and $\lambda$ represents the temporal decay coefficient.
+
+Although recent temporal graph and knowledge-enhanced systems demonstrate promising capability in modeling evolving event relationships \citep{jin2023survey}, the integration of temporally-aware retrieval, graph-enhanced contextual reasoning, macroeconomic event weighting, and explainable LLM-based financial inference remains relatively underexplored.
+
+% ============================================
+
+\subsection{Research Gap Summary}
+
+Existing financial forecasting systems still exhibit several important limitations. Traditional machine learning and deep learning approaches often lack semantic financial reasoning capability, while graph-based approaches generally rely on relatively static contextual representations with limited temporal awareness \citep{feng2019temporal}. Transformer-based sentiment analysis models improve contextual understanding but still underutilize macroeconomic reasoning and temporal event prioritization \citep{araci2019finbert}. Furthermore, existing Retrieval-Augmented Generation systems remain relatively underexplored in financial forecasting scenarios involving temporally-aware contextual retrieval and explainable financial reasoning.
+
+To address these limitations, this study proposes a Temporal Contextual Graph Retrieval-Augmented Generation framework integrating temporally-aware contextual retrieval, macroeconomic event weighting, graph-enhanced retrieval, and explainable LLM-based financial reasoning for Indonesian financial market forecasting.

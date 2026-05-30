@@ -1,0 +1,10 @@
+.venv/
+
+data/
+outputs/
+
+*.h5
+*.pkl
+*.index
+*.faiss
+*.gpickle
